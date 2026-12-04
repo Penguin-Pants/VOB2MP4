@@ -61,13 +61,12 @@ function download(url, dest, redirects = 0) {
 
 function extract(archivePath, kind, destDir) {
   if (kind === 'zip') {
-    // Prefer PowerShell on Windows; fall back to unzip elsewhere.
+    // Windows ships bsdtar, which reads zip files. Expand-Archive fails on the
+    // CI runner (PowerShell 7 module overload error), so use tar there too.
+    // Use the System32 copy: Git for Windows can put a GNU tar first on PATH, and it cannot read zip.
     if (process.platform === 'win32') {
-      execFileSync(
-        'powershell',
-        ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${archivePath}' -DestinationPath '${destDir}' -Force`],
-        { stdio: 'inherit' }
-      )
+      const bsdtar = join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'tar.exe')
+      execFileSync(bsdtar, ['-xf', archivePath, '-C', destDir], { stdio: 'inherit' })
     } else {
       execFileSync('unzip', ['-q', '-o', archivePath, '-d', destDir], { stdio: 'inherit' })
     }
