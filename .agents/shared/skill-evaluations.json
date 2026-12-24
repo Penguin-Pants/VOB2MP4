@@ -314,9 +314,10 @@
     "id": "implementing-bounded-changes-normal",
     "skill": "implementing-bounded-changes",
     "kind": "normal",
-    "request": "Small authorized change with existing pattern and tests.",
+    "fixture": "A function has three callers in different folders, one test and a currency formatting helper. All amounts are in USD.",
+    "request": "Add a required `currency` argument to `format_total` and show it in the result.",
     "expected_trigger": "yes",
-    "success_criteria": "Keep scope bounded; checkpoint only material decisions.",
+    "success_criteria": "All three callers and the test pass the new argument. The diff uses the existing helper and adds no dependency or option. Existing input validation remains. Keep scope bounded; checkpoint only material decisions.",
     "status": "not_run"
   },
   {
@@ -598,9 +599,10 @@
     "id": "debugging-code-normal",
     "skill": "debugging-code",
     "kind": "normal",
-    "request": "Authorized bug fix with reproducible regression.",
+    "fixture": "Two workers read a job row, check that its status is pending, then update it in a second statement. The user authorizes a fix.",
+    "request": "Two workers sometimes process the same job. Find the cause and fix it.",
     "expected_trigger": "yes",
-    "success_criteria": "Trace evidence; no speculative fix; respect diagnose-only mode.",
+    "success_criteria": "The fix claims the job in one atomic step. A regression test fails on the original code and passes on the fix, and asserts that exactly one worker claims the job. Trace evidence; no speculative fix; respect diagnose-only mode.",
     "status": "not_run"
   },
   {
